@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Akses</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; border: 1px solid #00ff41; padding: 30px; }
+        input { background: #000; color: #00ff41; border: 1px solid #00ff41; padding: 10px; margin: 5px; }
+        button { background: #00ff41; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+        #content, #secret { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="login-form">
+    <h2>RESTRICTED AREA</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="checkAccess()">LOGIN</button>
+</div>
+
+<div id="content">
+    <h1>Akses Diterima</h1>
+    <p>Selamat datang di dalam sistem.</p>
+    <div id="secret">
+        <h3>Kode Rahasia: 77-CICADA-X-ALPHA</h3>
+    </div>
+    <p id="status-msg"></p>
+</div>
+
+<script>
+    function checkAccess() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+
+        // Cek Login
+        if (u === "Ignisfatuus" && p === "Anchor_Baguette") {
+            const now = new Date();
+            const hour = now.getHours();
+
+            // Cek Jam Genap (0, 2, 4, dst)
+            if (hour % 2 === 0) {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                checkMinute();
+            } else {
+                alert("Akses ditolak: Web hanya bisa dibuka di jam genap.");
+            }
+        } else {
+            alert("Username atau Password salah!");
+        }
+    }
+
+    function checkMinute() {
+        const now = new Date();
+        const minute = now.getMinutes();
+
+        // Cek Menit Ganjil (1, 3, 5, dst)
+        if (minute % 2 !== 0) {
+            document.getElementById('secret').style.display = 'block';
+        } else {
+            document.getElementById('status-msg').innerHTML = "Menunggu waktu yang tepat untuk melihat rahasia...";
+            // Refresh otomatis setiap detik untuk cek menit
+            setTimeout(checkMinute, 1000); 
+        }
+    }
+</script>
+
+</body>
+</html>
